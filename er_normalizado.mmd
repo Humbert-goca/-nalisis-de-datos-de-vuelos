@@ -1,0 +1,77 @@
+erDiagram
+    ESTADO ||--o{ AEROPUERTO : "ubica"
+    AEROPUERTO ||--o{ RUTA : "origen"
+    AEROPUERTO ||--o{ RUTA : "destino"
+    RUTA ||--o{ VUELO : "recorre"
+    AEROLINEA ||--o{ VUELO : "opera"
+    AVION ||--o{ VUELO : "realiza"
+    CODIGO_CANCELACION ||--o{ VUELO : "explica"
+    VUELO ||--o| DESVIO : "resumen"
+    VUELO ||--o{ DESVIO_ATERRIZAJE : "aterriza en"
+    AEROPUERTO ||--o{ DESVIO_ATERRIZAJE : "en"
+    AVION ||--o{ DESVIO_ATERRIZAJE : "matricula"
+
+    ESTADO {
+        text estado_abr PK
+        int fips_estado
+        text nombre_estado
+        int wac
+    }
+    AEROPUERTO {
+        int aeropuerto_id PK
+        text codigo_iata UK
+        int aeropuerto_seq_id
+        int ciudad_mercado_id
+        text nombre_ciudad
+        text estado_abr FK
+    }
+    AEROLINEA {
+        text codigo_aerolinea PK
+        int dot_id UK
+        text codigo_iata
+    }
+    AVION {
+        text matricula PK
+    }
+    CODIGO_CANCELACION {
+        text codigo PK
+        text descripcion
+    }
+    RUTA {
+        int origen_id PK, FK
+        int destino_id PK, FK
+        int distancia
+    }
+    VUELO {
+        bigint vuelo_id PK
+        date fecha_vuelo
+        text codigo_aerolinea FK
+        int numero_vuelo
+        text matricula FK
+        int origen_id FK
+        int destino_id FK
+        text crs_dep_time
+        int dep_delay
+        text crs_arr_time
+        int arr_delay
+        int cancelado
+        text codigo_cancelacion FK
+        int desviado
+        int air_time
+    }
+    DESVIO {
+        bigint vuelo_id PK, FK
+        int aterrizajes
+        int llego_a_destino
+        int tiempo_total_minutos
+        int retraso_llegada
+        int distancia
+    }
+    DESVIO_ATERRIZAJE {
+        bigint vuelo_id PK, FK
+        int numero PK
+        int aeropuerto_id FK
+        text wheels_on
+        int total_g_time
+        text matricula FK
+    }
