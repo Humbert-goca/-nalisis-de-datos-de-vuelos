@@ -1,9 +1,6 @@
--- =====================================================================
+-- ---------------------------------------------------------------------
 -- 02_limpieza_staging.sql
 -- Etapa 2: limpieza y tipado de los datos cargados.
---
--- Entrada : staging.vuelos_raw  (todo TEXT, tal como viene del CSV)
--- Salida  : staging.vuelos      (tipada y limpia)
 --
 -- Reglas de limpieza:
 --   1. Se recortan espacios (btrim) en todas las columnas de texto.
@@ -19,7 +16,7 @@
 -- Nota: la logica es dinamica, asi que funciona con las columnas que haya
 -- en staging.vuelos_raw. Las columnas que no esten en las listas de abajo
 -- quedan como TEXT limpio.
--- =====================================================================
+-- ---------------------------------------------------------------------
 
 DROP TABLE IF EXISTS staging.vuelos;
 
