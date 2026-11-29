@@ -1,8 +1,8 @@
--- =====================================================================
+-- ---------------------------------------------------------------------
 -- 05_esquema_normalizado.sql
 -- Etapa 3: creacion del esquema normalizado (4NF) en el esquema
 -- `normalizado`. Se puede ejecutar varias veces (borra y recrea todo).
--- =====================================================================
+-- ---------------------------------------------------------------------
 
 DROP SCHEMA IF EXISTS normalizado CASCADE;
 CREATE SCHEMA normalizado;
@@ -121,7 +121,8 @@ CREATE OR REPLACE FUNCTION bloque_horario(hhmm text)
 RETURNS text LANGUAGE sql IMMUTABLE AS $f$
     SELECT CASE
         WHEN hhmm IS NULL THEN NULL
-        WHEN left(lpad(hhmm, 4, '0'), 2)::int < 6 THEN '0001-0559'
+        WHEN left(lpad(hhmm, 4, '0'), 2)::int < 6
+          OR left(lpad(hhmm, 4, '0'), 2)::int = 24 THEN '0001-0559'  -- 2400 = medianoche
         ELSE left(lpad(hhmm, 4, '0'), 2) || '00-' || left(lpad(hhmm, 4, '0'), 2) || '59'
     END
 $f$;
@@ -164,9 +165,9 @@ SELECT
     v.crs_dep_time                               AS crsdeptime,
     v.dep_time                                   AS deptime,
     v.dep_delay                                  AS depdelay,
-    greatest(v.dep_delay, 0)                     AS depdelayminutes,
+    CASE WHEN v.dep_delay IS NULL THEN NULL ELSE greatest(v.dep_delay, 0) END AS depdelayminutes,
     (v.dep_delay >= 15)::int                     AS depdel15,
-    least(12, greatest(-2, floor(v.dep_delay / 15.0)))::int AS departuredelaygroups,
+    CASE WHEN v.dep_delay IS NULL THEN NULL ELSE least(12, greatest(-2, floor(v.dep_delay / 15.0)))::int END AS departuredelaygroups,
     bloque_horario(v.crs_dep_time)               AS deptimeblk,
     v.taxi_out                                   AS taxiout,
     v.wheels_off                                 AS wheelsoff,
@@ -175,9 +176,9 @@ SELECT
     v.crs_arr_time                               AS crsarrtime,
     v.arr_time                                   AS arrtime,
     v.arr_delay                                  AS arrdelay,
-    greatest(v.arr_delay, 0)                     AS arrdelayminutes,
+    CASE WHEN v.arr_delay IS NULL THEN NULL ELSE greatest(v.arr_delay, 0) END AS arrdelayminutes,
     (v.arr_delay >= 15)::int                     AS arrdel15,
-    least(12, greatest(-2, floor(v.arr_delay / 15.0)))::int AS arrivaldelaygroups,
+    CASE WHEN v.arr_delay IS NULL THEN NULL ELSE least(12, greatest(-2, floor(v.arr_delay / 15.0)))::int END AS arrivaldelaygroups,
     bloque_horario(v.crs_arr_time)               AS arrtimeblk,
     v.cancelado                                  AS cancelled,
     v.codigo_cancelacion                         AS cancellationcode,
@@ -187,7 +188,7 @@ SELECT
     v.air_time                                   AS airtime,
     1                                            AS flights,
     r.distancia                                  AS distance,
-    ceil(r.distancia / 250.0)::int               AS distancegroup,
+    least(11, floor(r.distancia / 250.0) + 1)::int AS distancegroup,
     v.carrier_delay                              AS carrierdelay,
     v.weather_delay                              AS weatherdelay,
     v.nas_delay                                  AS nasdelay,
