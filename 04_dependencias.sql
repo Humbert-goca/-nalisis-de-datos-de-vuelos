@@ -1,4 +1,4 @@
--- =====================================================================
+-- ---------------------------------------------------------------------
 -- 04_dependencias.sql
 -- Etapa 3: verificacion EMPIRICA de las dependencias funcionales (DF) y
 -- multivaluadas (DMV) que se usan para normalizar.
@@ -9,7 +9,7 @@
 --
 -- violaciones = numero de valores del determinante X que tienen mas de un
 --               valor distinto de Y.
--- =====================================================================
+-- ---------------------------------------------------------------------
 
 -- Funcion auxiliar: cuenta los valores de X con mas de un valor de Y
 CREATE OR REPLACE FUNCTION staging.violaciones_fd(det text, dep text)
@@ -108,7 +108,8 @@ CREATE OR REPLACE FUNCTION staging.bloque_horario(hhmm text)
 RETURNS text LANGUAGE sql IMMUTABLE AS $f$
     SELECT CASE
         WHEN hhmm IS NULL THEN NULL
-        WHEN left(lpad(hhmm, 4, '0'), 2)::int < 6 THEN '0001-0559'
+        WHEN left(lpad(hhmm, 4, '0'), 2)::int < 6
+          OR left(lpad(hhmm, 4, '0'), 2)::int = 24 THEN '0001-0559'  -- 2400 = medianoche
         ELSE left(lpad(hhmm, 4, '0'), 2) || '00-' || left(lpad(hhmm, 4, '0'), 2) || '59'
     END
 $f$;
@@ -123,13 +124,13 @@ WHERE year       IS DISTINCT FROM extract(year FROM flightdate)::int
    OR dayofweek  IS DISTINCT FROM extract(isodow FROM flightdate)::int
 UNION ALL
 SELECT 'depdelayminutes = max(depdelay, 0)', count(*) FROM staging.vuelos
-WHERE depdelayminutes IS DISTINCT FROM greatest(depdelay, 0)
+WHERE depdelayminutes IS DISTINCT FROM CASE WHEN depdelay IS NULL THEN NULL ELSE greatest(depdelay, 0) END
 UNION ALL
 SELECT 'depdel15 = (depdelay >= 15)', count(*) FROM staging.vuelos
 WHERE depdel15 IS DISTINCT FROM (depdelay >= 15)::int
 UNION ALL
 SELECT 'arrdelayminutes = max(arrdelay, 0)', count(*) FROM staging.vuelos
-WHERE arrdelayminutes IS DISTINCT FROM greatest(arrdelay, 0)
+WHERE arrdelayminutes IS DISTINCT FROM CASE WHEN arrdelay IS NULL THEN NULL ELSE greatest(arrdelay, 0) END
 UNION ALL
 SELECT 'arrdel15 = (arrdelay >= 15)', count(*) FROM staging.vuelos
 WHERE arrdel15 IS DISTINCT FROM (arrdelay >= 15)::int
@@ -141,13 +142,13 @@ SELECT 'arrtimeblk desde crsarrtime', count(*) FROM staging.vuelos
 WHERE arrtimeblk IS DISTINCT FROM staging.bloque_horario(crsarrtime)
 UNION ALL
 SELECT 'departuredelaygroups desde depdelay (grupos de 15 min, de -2 a 12)', count(*) FROM staging.vuelos
-WHERE departuredelaygroups IS DISTINCT FROM least(12, greatest(-2, floor(depdelay / 15.0)))::int
+WHERE departuredelaygroups IS DISTINCT FROM CASE WHEN depdelay IS NULL THEN NULL ELSE least(12, greatest(-2, floor(depdelay / 15.0)))::int END
 UNION ALL
 SELECT 'arrivaldelaygroups desde arrdelay (grupos de 15 min, de -2 a 12)', count(*) FROM staging.vuelos
-WHERE arrivaldelaygroups IS DISTINCT FROM least(12, greatest(-2, floor(arrdelay / 15.0)))::int
+WHERE arrivaldelaygroups IS DISTINCT FROM CASE WHEN arrdelay IS NULL THEN NULL ELSE least(12, greatest(-2, floor(arrdelay / 15.0)))::int END
 UNION ALL
-SELECT 'distancegroup = ceil(distance / 250)', count(*) FROM staging.vuelos
-WHERE distancegroup IS DISTINCT FROM ceil(distance / 250.0)::int
+SELECT 'distancegroup = min(11, floor(distance / 250) + 1)', count(*) FROM staging.vuelos
+WHERE distancegroup IS DISTINCT FROM least(11, floor(distance / 250.0) + 1)::int
 UNION ALL
 SELECT 'cancellationcode no nulo solo si cancelled = 1', count(*) FROM staging.vuelos
 WHERE (cancellationcode IS NOT NULL) IS DISTINCT FROM (cancelled = 1)
