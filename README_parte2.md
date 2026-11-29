@@ -187,11 +187,13 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 ## Resultados del análisis exploratorio
 
 ### Dimensiones
+
 | Filas | Columnas |
 |---|---|
 | 591,767 | 109 (más `id_raw` y `archivo_origen` añadidas al cargar) |
 
 ### Atributos con valores únicos
+
 | Columna | Tipo | Total | Distintos |
 |---|---|---|---|
 | div2tailnum | text | 591,797 | 10 |
@@ -201,11 +203,13 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 
 
 ### Rango de fechas
+
 | Fecha mínima | Fecha máxima | Días cubiertos | Días con vuelos |
 |---|---|---|---|
 | 2024-03-01 | 2024-03-31 | 31 | 31 |
 
 ### Estadísticas numéricas
+
 | Atributo | Valores no nulos | Mínimo | Máximo | Promedio |
 |---|---|---|---|---|
 | actualelapsedtime | 585413 | 17.00 |  712.00 | 143.07 |
@@ -225,19 +229,26 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | weatherdelay | 122032 | 0.00 | 1479.00 | 2.93 |
 
 ### Filas completamente duplicadas
+
 | Filas | Filas_distintas | Filas_distintas |
 |---|---|---|
 | 591,797 | 591,797 | 0 |
+
 ### Vuelos repetidos por clave natural
+
 |Flight_date | Reporting_airline | flight_number_reporting_airline | Origin | Dest | crsdeptime | veces |
 |---|---|---|---|---|---|---|
+
 ### Duplicados categóricos
+
 | Codigo_aeropuerto | Variantes | Nombres |
 |---|---|---|
 
 
 ### Columnas redundantes
+
 ## Columnas Constantes
+
 | Columna | Distintos | Nulos | Total |
 |---|---|---|---|
 | archivo_origen | 1 | 0 | 591,767 |
@@ -271,6 +282,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | year | 1 | 0 | 591767 |
 
 ## Pares de columnas equivalentes 
+
 | Par | Distintos_a | Distintos_b | Combinaciones |
 |---|---|---|---|
 | originstate / originstatename | 52 | 52 | 52 |
@@ -282,6 +294,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | origin / originairportid | 331 | 331 | 331 |
 
 ## Columnas derivadas de otras 
+
 | Filas_que_no_coinciden |
 |---|
 | 0 |
@@ -289,6 +302,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 ### Distribución categórica
 
 ## Vuelos por aerolínea 
+
 | Reporting_airline | vuelos |
 |---|---|
 | WN | 125272 |
@@ -308,6 +322,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | HA | 6455 |
 
 ## Por aeropuerto de origen
+
 | Origin | origincityname | vuelos |
 |---|---|---|
 | ATL | Atlanta, GA | 28459 |
@@ -357,6 +372,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | SLC | New York, NY | 9721 |
 
 ## Por estado de origen 
+
 | Originstate | vuelos |
 |---|---|
 | FL | 62907 |
@@ -381,11 +397,13 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | MO | 10446 |
 
 ## Por mes
+
 | month | vuelos |
 |---|---|
 | 3 | 591767 |
 
 ## Por día de la semana
+
 | dayofweek | vuelos |
 |---|---|
 | 1 | 79260 |
@@ -397,6 +415,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | 7 | 98023 |
 
 ## Cancelado 
+
 | Cancelled | Diverted | Vuelos |
 |---|---|---|
 | 0 | 0 | 585413 |
@@ -404,6 +423,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | 1 | 0 | 5120 |
 
 ## Por código de cancelación
+
 | cancellationcode | vuelos |
 |---|---|
 | [NULL] | 586647 |
@@ -413,7 +433,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 
 
 ### Valores nulos
-**[COMPLETAR]** (columnas con más nulos). Los nulos en horas reales y causas de retraso son esperados en vuelos cancelados o puntuales.
+
 | Columna | Tipo | Nulos | % nulos |
 |---|---|---|---|
 | div3airport | text | 591,767 | 100.00 |
@@ -493,6 +513,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 | 1 | 5120 | 4921 | 5120 | 5120 |
 
 ### Inconsistencias
+
 | regla | casos |
 |---|---|
 | causas de retraso no suman arrdelay | 0 |
