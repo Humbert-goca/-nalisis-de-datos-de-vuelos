@@ -290,6 +290,7 @@ Si imprime `Conexion OK`, la base responde con esos datos y el problema está en
 
 ## Vuelos por aerolínea 
 | Reporting_airline | vuelos |
+|---|---|
 | WN | 125272 |
 | DL | 82668 |
 | AA | 82259 |
