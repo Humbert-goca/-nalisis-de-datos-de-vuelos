@@ -1,6 +1,5 @@
 # Etapa 4: Análisis de resultados
 
-> Copia este contenido en el `README.md` del repositorio. Ejecuta las consultas, pega los resultados donde dice **[COMPLETAR]** y escribe tus hallazgos con lo que realmente salga (las notas en cursiva son pistas de qué observar, no conclusiones).
 
 ## 1. Objetivo del análisis
 
@@ -32,8 +31,6 @@ Ejecución: en DBeaver, abre cada archivo y usa **Ejecutar script** (Alt+X) sobr
 - Los rankings exigen un volumen mínimo (por ejemplo, 1,000 vuelos por aerolínea) para evitar tasas engañosas con pocos datos.
 
 ## 3. Resultados
-
-Para cada consulta: pega la tabla (en DBeaver, clic derecho → **Advanced Copy** → formato Markdown), deja una línea en blanco antes de la tabla y escribe un párrafo de hallazgos.
 
 ### Q1. Panorama general
 
