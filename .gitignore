@@ -1,0 +1,8 @@
+# Los datos originales pesan mucho: no se suben al repositorio
+data/*.csv
+data/*.zip
+
+# Python
+.venv/
+__pycache__/
+*.pyc
