@@ -1,4 +1,4 @@
-# Proyecto Final — Bases de Datos (COM-12101-001, Primavera 2026)
+# Proyecto Final — Bases de Datos (COM-12101-002, OTOÑO 2026)
 
 # Etapa 1: Selección del conjunto de datos
 
