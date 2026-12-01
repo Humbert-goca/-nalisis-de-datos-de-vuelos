@@ -8,9 +8,7 @@ Retrasos y cancelaciones de vuelos comerciales en Estados Unidos
 
 **Equipo:**
 
-Humberto Gómez Calderon,
-
-Giovanna del Rosario Rodríguez Carrillo
+Humberto Gómez Calderon
 
 **Organización / repositorio:** 
 
